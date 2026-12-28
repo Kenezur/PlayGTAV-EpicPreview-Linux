@@ -1,6 +1,6 @@
 # PlayGTAV-EpicPreview-Linux
 
-A tiny wrapper that lets **Grand Theft Auto V (Epic Games Store version)** launch through the **new official Epic Games Launcher Preview for Linux** (tested on 0.120.0, AppImage, GE-Proton 11).
+A tiny wrapper that lets **Grand Theft Auto V Enchanced (Epic Games Store version) (should work with the original gta 5 as well) ** launch through the **new official Epic Games Launcher Preview for Linux** (tested on 0.139.0, AppImage, GE-Proton 11).
 
 Without it, the Rockstar Games Launcher opens but the game page only shows **"BUY NOW"**, because Epic ownership is not verified.
 
@@ -16,10 +16,10 @@ This project fixes both. It also sets `EOS_LAUNCHED_BY_EPIC=1` (Epic passes `0`)
 ## How it works
 
 ```
-Epic Launcher -> PlayRDR2.exe (wrapper) -> EpicGamesLauncher.exe -> PlayRDR2Original.exe -> Rockstar Launcher -> RDR2
+Epic Launcher -> PlayGTAV.exe (wrapper) -> EpicGamesLauncher.exe -> PlayGTAVOriginal.exe -> Rockstar Launcher -> GTA 5 Enchanced
 ```
 
-- `PlayRDR2.exe`: converts the API path, sets the env variable, then starts the helper. After `RDR2.exe` exits it closes the Rockstar Launcher so Epic does not stay stuck on "Running". Writes `wrapper_log.txt` (the auth exchange code is masked).
+- `PlayGTAV.exe`: converts the API path, sets the env variable, then starts the helper. After `GTA5_Enchanced.exe` exits it closes the Rockstar Launcher so Epic does not stay stuck on "Running". Writes `wrapper_log.txt` (the auth exchange code is masked).
 - `EpicGamesLauncher.exe`: runs its own arguments as a new command and waits. Nothing else.
 
 Both are a few dozen lines of C. Read them: `wrapper.c`, `epic.c`.
@@ -27,11 +27,11 @@ Both are a few dozen lines of C. Read them: `wrapper.c`, `epic.c`.
 ## Install
 
 1. Download the files from [Releases](../../releases).
-2. In your RDR2 folder, rename the original `PlayRDR2.exe` to `PlayRDR2Original.exe`.
-3. Copy `PlayRDR2.exe` and `EpicGamesLauncher.exe` into the RDR2 folder.
+2. In your GTAVEnchanced folder, rename the original `PlayGTAV.exe` to `PlayGTAVOriginal.exe`.
+3. Copy `PlayGTAV.exe` and `EpicGamesLauncher.exe` into the RDR2 folder.
 4. Close every Rockstar/Wine process first (`pkill -fi rockstar; pkill -f wineserver`), then launch the game from the Epic Launcher.
 
-Note: "Verify/Repair" in Epic will restore the original `PlayRDR2.exe`. Redo the steps after repairing.
+Note: "Verify/Repair" in Epic will restore the original `PlayGTAV.exe`. Redo the steps after repairing.
 
 ## Options (empty marker files in the game folder)
 
@@ -48,18 +48,17 @@ You must be logged into a Rockstar/Social Club account that is linked to your Ep
 ## Build
 
 ```
-x86_64-w64-mingw32-gcc -O2 -o PlayRDR2.exe wrapper.c -luser32
+x86_64-w64-mingw32-gcc -O2 -o PlayGTAV.exe wrapper.c -luser32
 x86_64-w64-mingw32-gcc -O2 -o EpicGamesLauncher.exe epic.c
 ```
 
 ## Status
 
-Works for the author's setup (Arch Linux, KDE, Epic Launcher Preview 0.120.0 AppImage, GE-Proton 11-11). Reports from other setups are welcome via Issues.
+Works for the author's setup (CachyOS, KDE, Epic Launcher Preview 0.139.0 AppImage, GE-Proton 11-11). Reports from other setups are welcome via Issues.
 
 ## Disclaimer
 
 Unofficial, not affiliated with Epic Games or Rockstar. It does not modify game files, bypass ownership or anti-cheat; it only fixes how the launcher is started. You need to own the game on Epic.
 
-## License
-
-MIT
+# SEE THE ORIGINAL REPO HERE
+## https://github.com/lberatl/PlayRDR2-EpicPreview-Linux
