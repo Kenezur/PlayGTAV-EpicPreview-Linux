@@ -6,7 +6,7 @@ Without it, the Rockstar Games Launcher opens but the game page only shows **"BU
 
 ## Why it is needed
 
-Two things go wrong when the Epic Preview launcher starts RDR2 under Proton:
+Two things go wrong when the Epic Preview launcher starts GTA V under Proton:
 
 1. **Rockstar's launcher requires its parent process to be named exactly `EpicGamesLauncher.exe`.** Epic does not provide that process on Linux/Wine. (Credit: this was documented by the Heroic team, see [heroic-epic-integration](https://github.com/BananaWorks07/heroic-epic-integration).)
 2. Epic passes `-eglv2apipath` as a **Linux path** (`/home/user/.local/share/com.epicgames.eglv2/api.json`), which is meaningless inside Wine. It needs to be `Z:\home\user\...`.
