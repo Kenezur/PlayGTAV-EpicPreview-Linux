@@ -1,6 +1,6 @@
-# PlayRDR2-EpicPreview-Linux
+# PlayGTAV-EpicPreview-Linux
 
-A tiny wrapper that lets **Red Dead Redemption 2 (Epic Games Store version)** launch through the **new official Epic Games Launcher Preview for Linux** (tested on 0.120.0, AppImage, GE-Proton 11).
+A tiny wrapper that lets **Grand Theft Auto V (Epic Games Store version)** launch through the **new official Epic Games Launcher Preview for Linux** (tested on 0.120.0, AppImage, GE-Proton 11).
 
 Without it, the Rockstar Games Launcher opens but the game page only shows **"BUY NOW"**, because Epic ownership is not verified.
 
