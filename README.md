@@ -54,7 +54,8 @@ x86_64-w64-mingw32-gcc -O2 -o EpicGamesLauncher.exe epic.c
 
 ## Status
 
-Works for the author's setup (CachyOS, KDE, Epic Launcher Preview 0.139.0 AppImage, GE-Proton 11-11). Reports from other setups are welcome via Issues.
+Works for the author's setup (CachyOS, KDE, Epic Launcher Preview 0.139.0 AppImage, GE-Proton 11-14). Reports from other setups are welcome via Issues.
+Important! GTA Online does not work! Rockstar games has not enabled BattleEye Linux support for GTA Online, thus BattleEye will not work. Anyone is welcome to help solve this somehow. The Story Mode of course still works.
 
 ## Disclaimer
 
