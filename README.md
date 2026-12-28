@@ -1,6 +1,6 @@
 # PlayGTAV-EpicPreview-Linux
 
-A tiny wrapper that lets **Grand Theft Auto V Enhanced (Epic Games Store version) (should work with the original gta 5 as well)** launch through the **new official Epic Games Launcher Preview for Linux** (tested on 0.139.0, AppImage, GE-Proton 11).
+A tiny wrapper that lets **Grand Theft Auto V Enhanced (Epic Games Store version) (should work with the original gta 5 as well)** launch through the **new official Epic Games Launcher Preview for Linux** (tested on 0.139.0, AppImage, GE-Proton 11-14).
 
 Without it, the Rockstar Games Launcher opens but the game page only shows **"BUY NOW"**, because Epic ownership is not verified.
 
