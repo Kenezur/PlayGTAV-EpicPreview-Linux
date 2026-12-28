@@ -118,9 +118,9 @@ enum { K_GAME = 1, K_RGL = 2, K_CHAIN = 4 };
 static int kind_of(const wchar_t *exe) {
     static const wchar_t *rgl[] = { L"Launcher.exe", L"LauncherPatcher.exe", L"SocialClubHelper.exe",
                                     L"RockstarService.exe", L"RockstarErrorHandler.exe", NULL };
-    if (!_wcsicmp(exe, L"RDR2.exe")) return K_GAME;
+    if (!_wcsicmp(exe, L"GTA5_Enhanced.exe")) return K_GAME;
     for (int i = 0; rgl[i]; i++) if (!_wcsicmp(exe, rgl[i])) return K_RGL;
-    if (!_wcsicmp(exe, L"PlayRDR2Original.exe") || !_wcsicmp(exe, L"EpicGamesLauncher.exe")) return K_CHAIN;
+    if (!_wcsicmp(exe, L"PlayGTAVOriginal.exe") || !_wcsicmp(exe, L"EpicGamesLauncher.exe")) return K_CHAIN;
     return 0;
 }
 
@@ -156,13 +156,13 @@ int main(void) {
     logf = _wfopen(path, L"w, ccs=UTF-8");
 
     wchar_t orig[MAX_PATH * 2], helper[MAX_PATH * 2];
-    swprintf(orig, MAX_PATH * 2, L"%ls\\PlayRDR2Original.exe", dir);
+    swprintf(orig, MAX_PATH * 2, L"%ls\\PlayGTAVOriginal.exe", dir);
     swprintf(helper, MAX_PATH * 2, L"%ls\\EpicGamesLauncher.exe", dir);
 
     if (!exists(orig)) {
         log_text(L"ERROR: not found: ", orig);
-        MessageBoxW(NULL, L"PlayRDR2Original.exe not found.\nRename the original PlayRDR2.exe to PlayRDR2Original.exe.",
-                    L"PlayRDR2 wrapper", MB_ICONERROR);
+        MessageBoxW(NULL, L"PlayGTAVOriginal.exe not found.\nRename the original PlayGTAV.exe to PlayGTAVOriginal.exe.",
+                    L"PlayGTAV wrapper", MB_ICONERROR);
         if (logf) fclose(logf);
         return 1;
     }
@@ -218,12 +218,12 @@ int main(void) {
             }
             int found = scan(0);
             if (found & K_GAME) {
-                if (!seen && logf) { fwprintf(logf, L"RDR2.exe detected\n"); fflush(logf); }
+                if (!seen && logf) { fwprintf(logf, L"GTA5_Enhanced.exe detected\n"); fflush(logf); }
                 seen = 1;
                 continue;
             }
             if (seen) {
-                if (logf) fwprintf(logf, L"RDR2.exe exited, closing Rockstar Launcher\n");
+                if (logf) fwprintf(logf, L"GTA5_Enhanced.exe exited, closing Rockstar Launcher\n");
                 break;
             }
             if (!(found & K_RGL) && GetTickCount() - t0 > 30000) {
