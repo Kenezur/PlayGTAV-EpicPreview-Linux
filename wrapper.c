@@ -119,6 +119,7 @@ static int kind_of(const wchar_t *exe) {
     static const wchar_t *rgl[] = { L"Launcher.exe", L"LauncherPatcher.exe", L"SocialClubHelper.exe",
                                     L"RockstarService.exe", L"RockstarErrorHandler.exe", NULL };
     if (!_wcsicmp(exe, L"GTA5_Enhanced.exe")) return K_GAME;
+    if (!_wcsicmp(exe, L"GTA5_Enhanced_BE.exe")) return K_GAME;
     for (int i = 0; rgl[i]; i++) if (!_wcsicmp(exe, rgl[i])) return K_RGL;
     if (!_wcsicmp(exe, L"PlayGTAVOriginal.exe") || !_wcsicmp(exe, L"EpicGamesLauncher.exe")) return K_CHAIN;
     return 0;
@@ -221,10 +222,6 @@ int main(void) {
                 if (!seen && logf) { fwprintf(logf, L"GTA5_Enhanced.exe detected\n"); fflush(logf); }
                 seen = 1;
                 continue;
-            }
-            if (seen) {
-                if (logf) fwprintf(logf, L"GTA5_Enhanced.exe exited, closing Rockstar Launcher\n");
-                break;
             }
             if (!(found & K_RGL) && GetTickCount() - t0 > 30000) {
                 if (logf) fwprintf(logf, L"No game and no Rockstar Launcher running, exiting\n");
